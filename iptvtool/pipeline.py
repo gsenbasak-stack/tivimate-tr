@@ -112,6 +112,9 @@ def run(config_path: str | Path, log=print, skip_check: bool = False, skip_epg: 
 
     # 5) Sırala ve yaz
     s = cfg.get("sort", {})
+    for ch in pl:  # TiviMate tek grup gösterir: "Eğitim;Kültür" -> "Eğitim"
+        if ";" in ch.group:
+            ch.attrs["group-title"] = ch.group.split(";")[0]
     pl = filters.sort_playlist(pl, s.get("keys"), s.get("priority_names"))
     epg_out = out_cfg.get("epg_file", "guide.xml.gz")
     # Oynatıcıya tek ve kısa bir EPG adresi verilir (kaynak listelerdeki uzun x-tvg-url listesi atılır)
