@@ -46,6 +46,22 @@ group = "Spor | Futbol"
 sources = ["iptv-org:all"]
 include_names = ["^TOP Bar(ç|c)a"]
 
+# ---------- 3b) Avrupa kamu yayıncıları: kendi ülkelerinde şifresiz maç yayınlayanlar ----------
+# Resmi yayın adresleri; çoğu yalnızca kendi ülkesinden açılır (bölge kısıtı).
+[[section]]
+group = "Spor | Avrupa Şifresiz"
+sources = ["iptv-org:all"]
+include_ids = [
+  "ORFSportPlus\\.at", "M4Sport\\.hu", "CTSport\\.cz", "HRT2\\.hr", "TVPSport\\.pl",
+  "Teledeporte\\.es", "RTSHSport\\.al", "DasErste\\.de", "ZDF\\.de", "BBCOne\\.uk", "BBCTwo\\.uk",
+  "IctimaiTV\\.az", "RTP1\\.pt", "RTS2\\.rs",
+]
+
+[[section]]
+group = "Spor | Avrupa Şifresiz"
+sources = ["iptv-org:all"]
+include_names = ["^Rai Sport"]
+
 # ---------- 3) Dünyanın önde gelen ücretsiz spor kanalları ----------
 # Yalnızca kanal sahibinin ücretsiz yayınladığı (FAST / resmi) kanallar.
 [[section]]
