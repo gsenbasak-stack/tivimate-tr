@@ -1,0 +1,58 @@
+# iptvtool yapılandırması —  python -m iptvtool build
+
+[sources]
+# Kaynak biçimleri:
+#   iptv-org:country:tr     (yerel klon varsa tr.m3u + tr_*.m3u birleşir)
+#   iptv-org:category:news  | iptv-org:language:tur | iptv-org:all
+#   freetv | freetv:Turkey  (Free-TV/IPTV, group-title'a göre)
+#   output/benim.m3u | https://.../liste.m3u
+playlists = [
+  "iptv-org:country:tr",
+  "freetv:Turkey",
+]
+
+[enrich]
+enabled = true            # iptv-org/database: logo, kategori, ülke
+translate_groups = true   # News -> Haber, Sports -> Spor ...
+drop_nsfw = true
+
+[filter]
+# include_groups = ["Haber", "Spor", "Belgesel"]
+exclude_groups = ["Alışveriş", "Dini"]
+# include_names = ["TRT", "^A "]          # regex
+# exclude_names = ["Test"]
+# countries = ["tr"]
+min_quality = 0           # ör. 720 -> 720p altı çıkar (kalitesi bilinmeyen kalır)
+drop_not_247 = false
+drop_geo_blocked = true
+dedupe_channels = true    # aynı kanalın en yüksek kaliteli çalışan sürümü kalır
+
+[filter.rename_groups]
+"Genel" = "Ulusal"
+"Turkey" = "Ulusal"      # Free-TV grupları ülke adıdır
+
+[check]
+enabled = true
+workers = 30
+timeout = 10
+min_alive_ratio = 0.15     # bunun altındaysa (ör. internet yok) liste yazılmaz
+
+[sort]
+keys = ["group", "name"]
+priority_names = ["TRT 1", "ATV", "Show TV", "Star TV", "Kanal D", "NOW", "TV8"]
+
+[epg]
+enabled = true
+days = 3
+match_names = true          # tvg-id tutmazsa kanal adıyla EPG eşle
+use_playlist_headers = false  # true: kaynak listelerdeki x-tvg-url adreslerini de indir (Free-TV'de ~100 dosya!)
+sources = [
+  "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
+]
+
+[output]
+dir = "output"
+playlist_file = "playlist.m3u"
+epg_file = "guide.xml.gz"
+# GitHub'a yüklüyorsanız EPG'nin herkese açık adresini yazın (listeye x-tvg-url olarak eklenir):
+# epg_public_url = "https://raw.githubusercontent.com/KULLANICI/REPO/main/output/guide.xml.gz"

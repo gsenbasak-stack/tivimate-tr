@@ -1,0 +1,121 @@
+# TiviMate profili: tüm Türk kanalları + dünya spor + Türk dizi/film, dini içerik hariç
+#   python -m iptvtool build -c profiles/tivimate_tr.toml
+#
+# Bölümler sırayla işlenir; bir kanal ilk eşleştiği bölümde kalır.
+
+# ---------- 1) Türk dizi & film ----------
+[[section]]
+group = "Türk Dizi & Film"
+sources = ["iptv-org:country:tr", "iptv-org:all"]
+include_ids = [
+  "KanalDDrama\\.tr", "EuroD\\.tr", "Cine1\\.tr", "ShowTurk\\.tr", "Tivi6\\.tr",
+  "CNBCe\\.tr", "TimelessDiziChannel\\.pl",
+]
+
+[[section]]
+group = "Türk Dizi & Film"
+sources = ["iptv-org:country:tr"]
+countries = ["tr"]
+include_groups = ["Sinema", "Dizi", "Klasik"]
+
+# ---------- 2) Türk spor ----------
+[[section]]
+group = "Spor | Türkiye"
+sources = ["iptv-org:country:tr", "freetv:Turkey"]
+include_ids = ["TRTSpor.*\\.tr", "ASpor\\.tr", "HTSporTV\\.tr", "TJKTV2?\\.tr", "FBTV\\.tr"]
+
+# ---------- 3) Dünyanın önde gelen ücretsiz spor kanalları ----------
+# Yalnızca kanal sahibinin ücretsiz yayınladığı (FAST / resmi) kanallar.
+[[section]]
+group = "Spor | Dünya"
+sources = ["iptv-org:all"]
+include_ids = [
+  "RedBullTV\\.at", "FIFAPlus\\.uk", "FIFAPlusWomen\\.uk",
+  "beINSPORTSXTRA\\.us", "CBSSportsHQ\\.us", "CBSSportsGolazoNetwork\\.us",
+  "NBCSportsNOW\\.us", "FuboSportsNetwork\\.us", "Stadium\\.us",
+  "TennisChannel2?\\.us", "PGATour\\.us", "NFLChannel\\.us", "MLB\\.us",
+  "RealMadridTV(English)?\\.es", "OlympicChannel\\.es", "F1Channel\\.ie",
+  "DAZNDartsxPlutoTV\\.de", "FUELTV\\.pt", "FightNetwork\\.ca", "GloryKickboxing\\.us",
+  "StrongmanChampionsLeague\\.uk", "Racingcom\\.au", "ESPN8TheOcho\\.us",
+]
+
+# ---------- 4) Ulusal kanallar ----------
+[[section]]
+group = "Ulusal"
+sources = ["iptv-org:country:tr", "freetv:Turkey"]
+include_ids = [
+  "TRT[123]\\.tr", "TRTTurk\\.tr", "TRTAvaz\\.tr", "TRTKurdi\\.tr", "TRTArabi\\.tr", "TRTWorld\\.tr",
+  "ATV\\.tr", "ATVAvrupa\\.tr", "ShowTV\\.tr", "StarTV\\.tr", "KanalD\\.tr", "NOW\\.tr",
+  "TV8\\.tr", "Kanal7\\.tr", "Kanal7Avrupa\\.tr", "BeyazTV\\.tr", "360\\.tr", "TV4\\.tr",
+  "A2TV\\.tr", "TempoTV\\.tr", "Tele1\\.tr", "VavTV\\.tr", "UlkeTV\\.tr", "TBMMTV\\.tr",
+]
+
+# ---------- 5) Diğer tüm Türk ve Türkçe kanallar (kategori grubunu korur) ----------
+[[section]]
+sources = ["iptv-org:country:tr", "freetv:Turkey"]
+countries = ["tr"]
+
+[[section]]
+group = "Türkçe | Yurt Dışı & KKTC"
+sources = ["iptv-org:all"]
+include_ids = [
+  "BRT[123]\\.cy", "AdaTV\\.cy", "DAUTV\\.cy", "KanalSim\\.cy", "KibrisGencTV\\.cy",
+  "KibrisKanalT\\.cy", "KibrisTV\\.cy", "TV2020\\.cy", "TVGunes\\.cy",
+  "AktifTV\\.be", "ArtiTV\\.de", "KanalAvrupa\\.de", "MCTV\\.de", "YOLTV\\.de", "tiviTURK\\.de",
+  "ViyanaTV\\.at", "EuroGenc\\.uk", "TurkmeneliTV\\.iq", "iTVTurkishMusic\\.ca",
+]
+
+[enrich]
+enabled = true
+translate_groups = true
+drop_nsfw = true
+
+[filter]
+# Dini içerik: kategori + bilinen dini kanallar
+exclude_groups = ["Dini", "Alışveriş"]
+exclude_ids = [
+  # dini
+  "DiyanetTV\\.tr", "TRTDiyanetCocuk\\.tr", "LalegulTV\\.tr", "SemerkandTV\\.tr", "DiyarTV\\.tr",
+  "DostTV\\.tr", "IlkeTV\\.tr", "SercemTV\\.tr", "QafTV\\.tr", "AlZahraTVTurkic\\.tr",
+  "KanalHayat.*", "Sat7Turk\\.cy", "ABNTurkey\\.us", "MekameleenTV\\.tr", "AlmahriahTV\\.tr",
+  # ücretli platform kanalları (izinsiz yeniden yayın olabilir)
+  "beINSports.*", "SSport.*", "MovieSmartTurk\\.tr", "FX\\.tr", "CartoonNetwork\\.tr",
+  "DisneyJr\\.tr", "NationalGeographicWild\\.tr", "ViasatHistory\\.tr",
+  # Türkçe olmayan (Farsça GEM / OneTV)
+  "GEM.*", "Ekran.*",
+]
+exclude_names = ["(?i)diyanet", "(?i)semerkand", "(?i)lalegül|lalegul", "(?i)kuran|kur'an"]
+drop_geo_blocked = false     # Türkiye'den izlerken TRT 2, Show TV vb. açılır
+dedupe_channels = true
+
+[filter.rename_groups]
+"Genel" = "Yerel & Diğer"
+"Diğer" = "Yerel & Diğer"
+"Eğlence" = "Yerel & Diğer"
+
+[check]
+enabled = true
+workers = 30
+timeout = 10
+min_alive_ratio = 0.15
+keep_errors = true          # GitHub sunucusu yurt dışında; zaman aşımına düşen TR yayınları silinmesin
+
+[sort]
+keys = ["group", "name"]
+priority_names = ["TRT 1", "ATV", "Show TV", "Star TV", "Kanal D", "NOW", "TV8", "TRT Spor", "A Spor"]
+
+[epg]
+enabled = true
+days = 3
+match_names = true
+sources = [
+  "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
+  "https://epgshare01.online/epgshare01/epg_ripper_US1.xml.gz",
+  "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz",
+]
+
+[output]
+dir = "output"
+playlist_file = "tivimate_tr.m3u"
+epg_file = "tivimate_tr_guide.xml.gz"
+epg_public_url = "https://raw.githubusercontent.com/gsenbasak-stack/tivimate-tr/main/output/tivimate_tr_guide.xml.gz"
