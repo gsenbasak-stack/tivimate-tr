@@ -54,7 +54,7 @@ sources = ["iptv-org:all"]
 include_ids = [
   "ORFSportPlus\\.at", "M4Sport\\.hu", "CTSport\\.cz", "HRT2\\.hr", "TVPSport\\.pl",
   "Teledeporte\\.es", "RTSHSport\\.al", "DasErste\\.de", "ZDF\\.de", "BBCOne\\.uk", "BBCTwo\\.uk",
-  "IctimaiTV\\.az", "RTP1\\.pt", "RTS2\\.rs",
+  "IctimaiTV\\.az", "RTP1\\.pt", "RTS2\\.rs", "La1\\.es",
 ]
 
 [[section]]
