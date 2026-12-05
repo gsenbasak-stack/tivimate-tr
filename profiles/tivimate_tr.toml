@@ -101,7 +101,7 @@ exclude_ids = [
   "DostTV\\.tr", "IlkeTV\\.tr", "SercemTV\\.tr", "QafTV\\.tr", "AlZahraTVTurkic\\.tr",
   "KanalHayat.*", "Sat7Turk\\.cy", "ABNTurkey\\.us", "MekameleenTV\\.tr", "AlmahriahTV\\.tr",
   # ücretli platform kanalları (izinsiz yeniden yayın olabilir)
-  "beINSports.*", "SSport.*", "MovieSmartTurk\\.tr", "FX\\.tr", "CartoonNetwork\\.tr",
+  "beINSports(?!XTRA).*", "SSport.*", "MovieSmartTurk\\.tr", "FX\\.tr", "CartoonNetwork\\.tr",
   "DisneyJr\\.tr", "NationalGeographicWild\\.tr", "ViasatHistory\\.tr",
   # Türkçe olmayan (Farsça GEM / OneTV)
   "GEM.*", "Ekran.*",
