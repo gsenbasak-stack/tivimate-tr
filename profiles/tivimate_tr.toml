@@ -9,8 +9,15 @@ group = "Türk Dizi & Film"
 sources = ["iptv-org:country:tr", "iptv-org:all"]
 include_ids = [
   "KanalDDrama\\.tr", "EuroD\\.tr", "Cine1\\.tr", "ShowTurk\\.tr", "Tivi6\\.tr",
-  "CNBCe\\.tr", "TimelessDiziChannel\\.pl",
+  "CNBCe\\.tr", "TimelessDiziChannel\\.(pl|ro)",
 ]
+
+# Yurt dışındaki ücretsiz (FAST) Türk dizi/film kanalları. Pluto TV Almanya kaynaklı;
+# Türkiye'den bölge kısıtına takılabilir.
+[[section]]
+group = "Türk Dizi & Film"
+sources = ["iptv-org:all", "freetv"]
+include_names = ["Merhaba T(ü|u)rkische", "Timeless Dizi"]
 
 [[section]]
 group = "Türk Dizi & Film"
@@ -23,6 +30,21 @@ include_groups = ["Sinema", "Dizi", "Klasik"]
 group = "Spor | Türkiye"
 sources = ["iptv-org:country:tr", "freetv:Turkey"]
 include_ids = ["TRTSpor.*\\.tr", "ASpor\\.tr", "HTSporTV\\.tr", "TJKTV2?\\.tr", "FBTV\\.tr"]
+
+# ---------- 3a) Futbol: kulüp ve lig kanalları (resmi, ücretsiz) ----------
+[[section]]
+group = "Spor | Futbol"
+sources = ["iptv-org:all"]
+include_ids = [
+  "FIFAPlus\\.uk", "FIFAPlusWomen\\.uk", "CBSSportsGolazoNetwork\\.us", "GolazoNetwork\\.us",
+  "RealMadridTV(English)?\\.es", "TOPBarca\\.pl", "RadioTVSerieA\\.it", "PortoCanal\\.pt",
+  "beINSPORTSXTRA\\.us",
+]
+
+[[section]]
+group = "Spor | Futbol"
+sources = ["iptv-org:all"]
+include_names = ["^TOP Bar(ç|c)a"]
 
 # ---------- 3) Dünyanın önde gelen ücretsiz spor kanalları ----------
 # Yalnızca kanal sahibinin ücretsiz yayınladığı (FAST / resmi) kanallar.

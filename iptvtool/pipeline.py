@@ -3,6 +3,7 @@ kaynakları topla -> zenginleştir -> filtrele -> tekilleştir -> test et -> sı
 """
 from __future__ import annotations
 
+import copy
 import json
 import tomllib
 from datetime import datetime
@@ -62,6 +63,8 @@ def run(config_path: str | Path, log=print, skip_check: bool = False, skip_epg: 
         parts = []
         for sec in sections:
             part = apply_filter(collect(sec.get("sources", [])), sec)
+            # Kaynak listeler bölümler arasında paylaşılır; grubu kopyada değiştir
+            part.channels = [copy.deepcopy(ch) for ch in part.channels]
             if sec.get("group"):
                 for ch in part:
                     if not sec.get("keep_group_prefix"):
