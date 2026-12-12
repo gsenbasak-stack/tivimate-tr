@@ -1,10 +1,10 @@
 {
-  "started": "2026-12-11T19:40:57",
-  "raw": 21287,
+  "started": "2026-12-12T18:20:09",
+  "raw": 21275,
   "filtered": 412,
-  "alive": 391,
-  "dead": 21,
-  "final": 200,
-  "epg_coverage": "35/200",
-  "finished": "2026-12-11T19:41:24"
+  "alive": 392,
+  "dead": 20,
+  "final": 201,
+  "epg_coverage": "35/201",
+  "finished": "2026-12-12T18:20:36"
 }
